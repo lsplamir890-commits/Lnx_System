@@ -24,8 +24,8 @@ and LNXOS was born, and now it has grown up to be this
 - x64 architecture as the machine your running this on
 
 ## Credits
- - Thank you: EVeryone who helped LNXOS directly on github
- - Thank you: randomusert From github n Element
+ - Thank you: Everyone who helped LNXOS directly on GitHub
+ - Thank you: randomusert From GitHub and Element
  - Thank you: All the people that gave ideas for lnxos
    
 ## License
