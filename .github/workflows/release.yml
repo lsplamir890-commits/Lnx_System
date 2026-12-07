@@ -6,7 +6,33 @@ on:
       - 'v*'
 
 jobs:
+  # This is needed because the release job needs to download the artifacts from the build job.
+  # and the build job somehow triggers after the release job, so we need to make sure the build job runs first.
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install cosmos
+        run: dotnet tool install -g Cosmos.Tools && cosmos install -y
+
+      - name: checking tools
+        run: cosmos check
+
+      - name: Building Lnx_System (x64)
+        run: cosmos build
+
+      - name: Upload x64 ISO image
+        uses: actions/upload-artifact@v6
+        with:
+          name: Lnx_System-x64
+
   release:
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
