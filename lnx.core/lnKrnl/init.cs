@@ -52,7 +52,7 @@ public class boot : Sys.Kernel
     protected override void BeforeRun()
     {
         
-        KernelConsole.Default.Font = new TrueTypeFont(EmbeddedResource.ReadBytes("lnkrnl.resources.regular.ttf"));
+        KernelConsole.Default.Font = new TrueTypeFont(EmbeddedResource.ReadBytes("lnkrnl.resources.dosFont.psf"));
         taskMgr.init("boot:syskern");
         ConsoleSession terminal = SessionManager.CreateVirtualConsole();
         SessionManager.Start(terminal, ()=>
@@ -63,7 +63,7 @@ public class boot : Sys.Kernel
         // {
         //     txtMgr.normal("C initialized and responding to C_calls native class");            
         // }
-        txtMgr.normal($"TEST_C_1: 64+64 = {Library.Buffer_Cnt()} ");
+        //txtMgr.normal($"TEST_C_1: 64+64 = {Library.Buffer_Cnt()} ");
         taskMgr.init("subsystem:boot:syskern");
         txtMgr.warn($"Time right now is:{DateTime.Now}");
         txtMgr.aprove("Started the pre-kernel with no problems yet");
@@ -86,19 +86,7 @@ public class boot : Sys.Kernel
         if (!VfsManager.RegisterFileSystem("fat", fat))
         {
             txtMgr.warn("The name \"fat\" is already registered.");
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
-
-
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
             return;
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
-            Console.WriteLine("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
         }
 
         txtMgr.info("rescanning partitions...");
