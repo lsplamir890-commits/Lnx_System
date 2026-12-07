@@ -39,11 +39,11 @@ using lnkrnl.lua;
 namespace Cosmos.Native;
 public partial class Library
 {
-    [LibraryImport("*",EntryPoint = "Buffer_Cnt")]
-    public static partial int Buffer_Cnt();
+    // [LibraryImport("*",EntryPoint = "Buffer_Cnt")]
+    // public static partial int Buffer_Cnt();
     
-    [LibraryImport("*",EntryPoint = "Kernel_C")]
-    public static partial int Kernel_C(int init);
+    // [LibraryImport("*",EntryPoint = "Kernel_C")]
+    // public static partial int Kernel_C(int init);
     public static string[] ntoskrnl ={    
     "mmv Hello worlddddd",
     "nop",
