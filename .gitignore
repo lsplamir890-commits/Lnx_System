@@ -1,3 +1,5 @@
 output-*/
 obj/
 bin/
+
+.vs/

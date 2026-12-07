@@ -1,0 +1,38 @@
+name: Release Lnx_System
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v6
+        with:
+          path: release-assets
+
+      - name: Prepare release assets
+        run: |
+          cp release-assets/Lnx_System-x64/lnkrnl.iso lnkrnl-x64.iso
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" \
+          lnkrnl-x64.iso \
+          --title "Lnx_System $TAG" \
+          --generate-notes \
+          --verify-tag
