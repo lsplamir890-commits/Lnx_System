@@ -71,6 +71,11 @@ public class Oobe1
 
                 cnt.Draw("Continue", WinData.x + 629, WinData.y + 491, 103, 27, Color.FromArgb(255, 79, 192, 56), () =>
                 {
+                    if(pass.text == "")
+                    {
+                        pass.text = "User";
+                    }
+                    
                     bootscreen.launch("Setup is updating your data", 5600,oobe);
                     obee = false;
                     Directory.CreateDirectory($"/mnt/Users/{name.text}");
