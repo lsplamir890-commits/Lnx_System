@@ -40,6 +40,7 @@ namespace lnkrnl;
 
 public class Oobe1
 {
+    //Extended oobe
     public static Canvas oobe = Canvas.GetFullScreen(InterfaceDevice.target_display_ress);
     public static MultiTasker oobeTask = new(Start);
     public static Window WinData = new Window(770, 532, "OOBE",oobeTask);
